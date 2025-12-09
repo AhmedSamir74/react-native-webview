@@ -1,11 +1,31 @@
 # React Native WebView
 
+> **Note:** This is a fork of [react-native-webview/react-native-webview](https://github.com/react-native-webview/react-native-webview) with added support for `allowsUnsecureHttps` property to bypass SSL certificate validation for development purposes.
+
 ![star this repo](https://img.shields.io/github/stars/react-native-webview/react-native-webview?style=flat-square)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 [![NPM Version](https://img.shields.io/npm/v/react-native-webview.svg?style=flat-square)](https://www.npmjs.com/package/react-native-webview)
 ![Npm Downloads](https://img.shields.io/npm/dm/react-native-webview.svg)
 
 **React Native WebView** is a community-maintained WebView component for React Native. It is intended to be a replacement for the built-in WebView (which was [removed from core](https://github.com/react-native-community/discussions-and-proposals/pull/3)).
+
+## Fork-Specific Feature: `allowsUnsecureHttps`
+
+This fork adds the `allowsUnsecureHttps` boolean prop that allows bypassing SSL certificate validation. This is useful for development environments with self-signed certificates.
+
+**⚠️ Warning:** This feature should **only be used in development environments**. Never use this in production as it compromises security.
+
+### Usage Example
+
+```tsx
+<WebView
+  source={{ uri: 'https://your-dev-server.local' }}
+  allowsUnsecureHttps={true}  // Only for development!
+  style={{ flex: 1 }}
+/>
+```
+
+**Supported Platforms:** iOS, Android
 
 ### Maintainers
 

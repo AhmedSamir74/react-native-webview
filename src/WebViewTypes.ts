@@ -1352,7 +1352,10 @@ export interface WebViewSharedProps extends ViewProps {
    * Enables WebView remote debugging using Chrome (Android) or Safari (iOS).
    */
   webviewDebuggingEnabled?: boolean;
-
+  /**
+   * A Boolean value indicating whether unsecure https is allowed. The default value is `false`.
+   */
+  allowsUnsecureHttps?: boolean;
   /**
    * Enables support for the Payment Request API for the WebView
    */

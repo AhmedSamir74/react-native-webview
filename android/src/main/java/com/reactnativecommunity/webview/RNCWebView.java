@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.graphics.Rect;
 import android.net.Uri;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.ActionMode;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -93,6 +94,10 @@ public class RNCWebView extends WebView implements LifecycleEventListener {
 
     public void setBasicAuthCredential(RNCBasicAuthCredential credential) {
         mRNCWebViewClient.setBasicAuthCredential(credential);
+    }
+
+    public void setAllowsUnsecureHttps(boolean allowsUnsecureHttps) {
+      mRNCWebViewClient.setAllowsUnsecureHttps(allowsUnsecureHttps);
     }
 
     public void setSendContentSizeChangeEvents(boolean sendContentSizeChangeEvents) {

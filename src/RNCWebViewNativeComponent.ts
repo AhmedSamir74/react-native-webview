@@ -294,6 +294,7 @@ export interface NativeProps extends ViewProps {
   }>;
   userAgent?: string;
   injectedJavaScriptObject?: string;
+  allowsUnsecureHttps?: boolean;
   paymentRequestEnabled?: boolean;
 }
 

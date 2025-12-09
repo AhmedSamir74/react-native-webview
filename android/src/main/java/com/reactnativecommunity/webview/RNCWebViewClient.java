@@ -42,11 +42,16 @@ public class RNCWebViewClient extends WebViewClient {
     protected static final int SHOULD_OVERRIDE_URL_LOADING_TIMEOUT = 250;
 
     protected boolean mLastLoadFailed = false;
+    protected boolean mAllowsUnsecureHttps = false;
     protected RNCWebView.ProgressChangedFilter progressChangedFilter = null;
     protected @Nullable RNCBasicAuthCredential basicAuthCredential = null;
 
     public void setBasicAuthCredential(@Nullable RNCBasicAuthCredential credential) {
         basicAuthCredential = credential;
+    }
+
+    public void setAllowsUnsecureHttps(boolean allowsUnsecureHttps) {
+       mAllowsUnsecureHttps = allowsUnsecureHttps;
     }
 
     @Override
@@ -167,7 +172,11 @@ public class RNCWebViewClient extends WebViewClient {
         // Cancel request after obtaining top-level URL.
         // If request is cancelled before obtaining top-level URL, undesired behavior may occur.
         // Undesired behavior: Return value of WebView.getUrl() may be the current URL instead of the failing URL.
-        handler.cancel();
+        if (mAllowsUnsecureHttps) {
+          handler.proceed();
+        } else {
+          handler.cancel();
+        }
 
         int code = error.getPrimaryError();
         String description = "";

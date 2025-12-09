@@ -164,6 +164,11 @@ public class RNCWebViewManager extends ViewGroupManager<RNCWebViewWrapper> {
         mRNCWebViewManagerImpl.setJavaScriptEnabled(view, enabled);
     }
 
+     @ReactProp(name = "allowsUnsecureHttps")
+    public void setAllowsUnsecureHttps(RNCWebViewWrapper view, boolean allowsUnsecureHttps) {
+        mRNCWebViewManagerImpl.setAllowsUnsecureHttps(view, allowsUnsecureHttps);
+    }
+
     @ReactProp(name = "lackPermissionToDownloadMessage")
     public void setLackPermissionToDownloadMessage(RNCWebViewWrapper view, @Nullable String value) {
         mRNCWebViewManagerImpl.setLackPermissionToDownloadMessage(value);

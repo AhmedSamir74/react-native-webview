@@ -39,6 +39,7 @@ class RNCWebViewManagerImpl(private val newArch: Boolean = false) {
     private val TAG = "RNCWebViewManagerImpl"
     private var mWebViewConfig: RNCWebViewConfig = RNCWebViewConfig { webView: WebView? -> }
     private var mAllowsFullscreenVideo = false
+    private var mAllowsUnsecureHttps = false
     private var mAllowsProtectedMedia = false
     private var mDownloadingMessage: String? = null
     private var mLackPermissionToDownloadMessage: String? = null
@@ -545,6 +546,12 @@ class RNCWebViewManagerImpl(private val newArch: Boolean = false) {
     fun setJavaScriptEnabled(viewWrapper: RNCWebViewWrapper, enabled: Boolean) {
         val view = viewWrapper.webView
         view.settings.javaScriptEnabled = enabled
+    }
+
+    fun setAllowsUnsecureHttps(viewWrapper: RNCWebViewWrapper, allowsUnsecureHttps: Boolean) {
+        val view = viewWrapper.webView
+        mAllowsUnsecureHttps = allowsUnsecureHttps
+        view.setAllowsUnsecureHttps(mAllowsUnsecureHttps)
     }
 
     fun setAllowFileAccess(viewWrapper: RNCWebViewWrapper, allowFileAccess: Boolean) {
